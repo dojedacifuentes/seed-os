@@ -1,0 +1,54 @@
+{
+  "name": "SEED OS",
+  "short_name": "SEED OS",
+  "description": "Sistema operativo personal. Caos bajo control.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04060B",
+  "theme_color": "#04060B",
+  "lang": "es-CL",
+  "dir": "ltr",
+  "categories": ["productivity", "lifestyle", "utilities"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Misión 20 min",
+      "short_name": "20min",
+      "url": "./index.html?action=timer",
+      "description": "Iniciar misión de 20 minutos"
+    },
+    {
+      "name": "Una sola cosa",
+      "short_name": "1 cosa",
+      "url": "./index.html?action=onething",
+      "description": "Mostrar la próxima misión más urgente"
+    }
+  ]
+}

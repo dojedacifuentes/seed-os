@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#04060B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SEED OS" />
+  <meta name="description" content="Sistema operativo personal. Caos bajo control." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>SEED OS · Estado del sistema</title>
+</head>
+<body>
+  <!-- Atmospheric layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-scan" aria-hidden="true"></div>
+
+  <!-- Top header / HUD -->
+  <header class="hud" role="banner">
+    <div class="hud__brand">
+      <svg class="hud__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00D4FF"/>
+            <stop offset="100%" stop-color="#0A6CFF"/>
+          </linearGradient>
+        </defs>
+        <path d="M4 16 L16 4 L28 16 L16 28 Z" fill="none" stroke="url(#markGrad)" stroke-width="1.6"/>
+        <path d="M10 16 L16 10 L22 16 L16 22 Z" fill="none" stroke="#00D4FF" stroke-width="1"/>
+        <circle cx="16" cy="16" r="2" fill="#00D4FF"/>
+      </svg>
+      <div class="hud__title">
+        <strong>SEED OS</strong>
+        <span class="hud__sub" id="hud-sub">Estado del sistema</span>
+      </div>
+    </div>
+    <div class="hud__status">
+      <div class="status-pill" id="system-pill">
+        <span class="status-pill__dot"></span>
+        <span class="status-pill__label" id="system-pill-label">EN LÍNEA</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main rotating views -->
+  <main id="app" class="app" role="main">
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="view" data-view="dashboard" aria-label="Dashboard">
+      <div class="hero">
+        <div class="hero__greet">
+          <span class="hero__time" id="hero-time">--:--</span>
+          <span class="hero__date" id="hero-date">—</span>
+        </div>
+        <h1 class="hero__hello">Pepa, <span id="hero-tag">el sistema te espera.</span></h1>
+        <p class="hero__quote" id="hero-quote">Cargando ironía táctica…</p>
+      </div>
+
+      <!-- Caos gauge -->
+      <div class="panel panel--gauge">
+        <div class="panel__head">
+          <span class="panel__eyebrow">CAOS BAJO CONTROL</span>
+          <span class="panel__chip" id="gauge-pct">0%</span>
+        </div>
+        <div class="gauge" aria-hidden="true">
+          <svg viewBox="0 0 200 110" class="gauge__svg">
+            <defs>
+              <linearGradient id="gaugeFill" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#FF3B30"/>
+                <stop offset="50%" stop-color="#FFB800"/>
+                <stop offset="100%" stop-color="#00D4FF"/>
+              </linearGradient>
+            </defs>
+            <path d="M10,100 A90,90 0 0 1 190,100" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14" stroke-linecap="round"/>
+            <path id="gauge-arc" d="M10,100 A90,90 0 0 1 190,100" fill="none" stroke="url(#gaugeFill)" stroke-width="14" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
+            <g id="gauge-needle" transform="rotate(-90 100 100)">
+              <line x1="100" y1="100" x2="100" y2="22" stroke="#E6F1FF" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="6" fill="#00D4FF"/>
+              <circle cx="100" cy="100" r="3" fill="#04060B"/>
+            </g>
+            <text x="20" y="108" class="gauge__tick">RUINA</text>
+            <text x="180" y="108" text-anchor="end" class="gauge__tick">DIOS</text>
+          </svg>
+        </div>
+        <div class="level">
+          <div class="level__row">
+            <span class="level__num" id="level-num">N1</span>
+            <span class="level__name" id="level-name">Ruina administrada</span>
+          </div>
+          <div class="level__bar"><div class="level__fill" id="level-fill"></div></div>
+          <div class="level__hint" id="level-hint">— para subir de nivel</div>
+        </div>
+      </div>
+
+      <!-- Quick action: 20 min mission + One thing -->
+      <div class="quick-row">
+        <button class="quick-btn quick-btn--primary" id="btn-20min" type="button">
+          <span class="quick-btn__kicker">MISIÓN</span>
+          <span class="quick-btn__main">20 minutos</span>
+          <span class="quick-btn__sub">Sin épica. Sin excusas.</span>
+        </button>
+        <button class="quick-btn" id="btn-one-thing" type="button">
+          <span class="quick-btn__kicker">MODO</span>
+          <span class="quick-btn__main">Una sola cosa</span>
+          <span class="quick-btn__sub">Solo lo más urgente</span>
+        </button>
+      </div>
+
+      <!-- Stat strip -->
+      <div class="stat-strip">
+        <div class="stat">
+          <span class="stat__label">RACHA</span>
+          <span class="stat__val" id="stat-streak">0</span>
+          <span class="stat__unit">días</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">SECTORES</span>
+          <span class="stat__val" id="stat-sectors">0</span>
+          <span class="stat__unit">recup.</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">MISIONES</span>
+          <span class="stat__val" id="stat-missions">0</span>
+          <span class="stat__unit">activas</span>
+        </div>
+      </div>
+
+      <!-- Modo incendio -->
+      <div class="alert hidden" id="fire-alert">
+        <div class="alert__icon">▲</div>
+        <div class="alert__body">
+          <strong>MODO INCENDIO</strong>
+          <span id="fire-msg">Disponible bajo el umbral.</span>
+        </div>
+      </div>
+
+      <!-- Money snapshot -->
+      <div class="panel">
+        <div class="panel__head">
+          <span class="panel__eyebrow">DINERO REAL · NO ILUSIÓN CONTABLE</span>
+          <button class="panel__more" data-goto="finanzas" type="button">VER →</button>
+        </div>
+        <div class="money-grid">
+          <div class="money-card">
+            <span class="money-card__label">Ingreso hogar</span>
+            <span class="money-card__val" id="m-hogar">$0</span>
+          </div>
+          <div class="money-card">
+            <span class="money-card__label">Pensiones</span>
+            <span class="money-card__val money-card__val--neg" id="m-pensiones">-$0</span>
+          </div>
+          <div class="money-card money-card--big">
+            <span class="money-card__label">Disponible hogar</span>
+            <span class="money-card__val money-card__val--big" id="m-disponible">$0</span>
+            <div class="bar"><div class="bar__fill" id="m-bar"></div></div>
+            <span class="money-card__sub" id="m-sub">— gastado este mes</span>
+          </div>
+          <div class="money-card">
+            <span class="money-card__label">Disponible Seed</span>
+            <span class="money-card__val" id="m-seed">$0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- System cards -->
+      <h2 class="section-title">SISTEMAS · MONITOREO</h2>
+      <div class="cards">
+        <article class="syscard" data-goto="suzuki">
+          <div class="syscard__head">
+            <span class="syscard__icon">🜸</span>
+            <span class="syscard__title">SUZUKI SWIFT</span>
+          </div>
+          <div class="syscard__status" id="suzuki-status">Operativo</div>
+          <div class="syscard__line" id="suzuki-line">La máquina vive.</div>
+          <div class="syscard__bar"><div class="syscard__fill" id="suzuki-bar"></div></div>
+        </article>
+        <article class="syscard" data-goto="leon">
+          <div class="syscard__head">
+            <span class="syscard__icon">𓃥</span>
+            <span class="syscard__title">LEÓN</span>
+          </div>
+          <div class="syscard__status" id="leon-status">Sin datos</div>
+          <div class="syscard__line" id="leon-line">León no se alimenta con buenas intenciones.</div>
+          <div class="syscard__bar"><div class="syscard__fill" id="leon-bar"></div></div>
+        </article>
+        <article class="syscard" data-goto="inmueble">
+          <div class="syscard__head">
+            <span class="syscard__icon">⌂</span>
+            <span class="syscard__title">KUMON / CASA</span>
+          </div>
+          <div class="syscard__status" id="kumon-status">Sin datos</div>
+          <div class="syscard__line" id="kumon-line">Kumon no debe colapsar.</div>
+          <div class="syscard__bar"><div class="syscard__fill" id="kumon-bar"></div></div>
+        </article>
+        <article class="syscard" data-goto="rutina">
+          <div class="syscard__head">
+            <span class="syscard__icon">◷</span>
+            <span class="syscard__title">RUTINA HOY</span>
+          </div>
+          <div class="syscard__status" id="rutina-status">0 / 0</div>
+          <div class="syscard__line" id="rutina-line">Sin marcar.</div>
+          <div class="syscard__bar"><div class="syscard__fill" id="rutina-bar"></div></div>
+        </article>
+      </div>
+
+      <!-- Next mission -->
+      <div class="panel">
+        <div class="panel__head">
+          <span class="panel__eyebrow">PRÓXIMA MISIÓN</span>
+          <button class="panel__more" data-goto="misiones" type="button">TODAS →</button>
+        </div>
+        <div class="next-mission" id="next-mission">
+          <div class="empty">Sin misiones activas. Ojo: el caos no se autodescarta.</div>
+        </div>
+      </div>
+
+      <div class="footer-tag">SEED OS · v1.0 · Hoy no murió el sistema.</div>
+    </section>
+
+    <!-- ============ FINANZAS ============ -->
+    <section class="view hidden" data-view="finanzas" aria-label="Finanzas">
+      <div class="vhead">
+        <h1 class="vhead__title">FINANZAS</h1>
+        <p class="vhead__sub">Dinero real. No ilusión contable.</p>
+      </div>
+
+      <div class="seg">
+        <button class="seg__btn is-active" data-fin-tab="resumen">Resumen</button>
+        <button class="seg__btn" data-fin-tab="gastos">Gastos</button>
+        <button class="seg__btn" data-fin-tab="ingresos">Ingresos</button>
+      </div>
+
+      <div data-fin-pane="resumen">
+        <div class="panel">
+          <div class="panel__head"><span class="panel__eyebrow">FLUJO DEL HOGAR</span></div>
+          <div class="money-grid money-grid--full">
+            <div class="money-card"><span class="money-card__label">Seed</span><span class="money-card__val" id="f-seed">$0</span></div>
+            <div class="money-card"><span class="money-card__label">Pía</span><span class="money-card__val" id="f-pia">$0</span></div>
+            <div class="money-card"><span class="money-card__label">Total</span><span class="money-card__val" id="f-total">$0</span></div>
+            <div class="money-card"><span class="money-card__label">Pensiones</span><span class="money-card__val money-card__val--neg" id="f-pens">-$0</span></div>
+            <div class="money-card"><span class="money-card__label">Gastos mes</span><span class="money-card__val money-card__val--neg" id="f-gastos">-$0</span></div>
+            <div class="money-card money-card--big">
+              <span class="money-card__label">Disponible hogar</span>
+              <span class="money-card__val money-card__val--big" id="f-disp">$0</span>
+              <div class="bar"><div class="bar__fill" id="f-disp-bar"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><span class="panel__eyebrow">DISTRIBUCIÓN POR CATEGORÍA</span></div>
+          <div id="f-distribution" class="dist"></div>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><span class="panel__eyebrow">QUIÉN PAGÓ</span></div>
+          <div class="payer-row">
+            <div class="payer"><span class="payer__lbl">Seed</span><span class="payer__val" id="f-pay-seed">$0</span></div>
+            <div class="payer"><span class="payer__lbl">Pía</span><span class="payer__val" id="f-pay-pia">$0</span></div>
+            <div class="payer"><span class="payer__lbl">Ambos</span><span class="payer__val" id="f-pay-amb">$0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div data-fin-pane="gastos" class="hidden">
+        <button class="cta" id="btn-add-gasto" type="button">+ AGREGAR GASTO</button>
+        <div class="filters">
+          <select id="f-filter-cat" class="select">
+            <option value="">Todas las categorías</option>
+          </select>
+          <select id="f-filter-tipo" class="select">
+            <option value="">Todos</option>
+            <option value="fijo">Fijos</option>
+            <option value="variable">Variables</option>
+          </select>
+        </div>
+        <div id="gastos-list" class="list"></div>
+      </div>
+
+      <div data-fin-pane="ingresos" class="hidden">
+        <div class="panel">
+          <div class="panel__head"><span class="panel__eyebrow">INGRESOS MENSUALES</span></div>
+          <div class="kv">
+            <div class="kv__row"><span>Seed</span><strong id="i-seed">$0</strong></div>
+            <div class="kv__row"><span>Pía</span><strong id="i-pia">$0</strong></div>
+            <div class="kv__row kv__row--total"><span>Total</span><strong id="i-tot">$0</strong></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><span class="panel__eyebrow">PENSIONES (SEED)</span></div>
+          <div class="kv">
+            <div class="kv__row"><span>Hijo 1</span><strong id="p-h1">$0</strong></div>
+            <div class="kv__row"><span>Hijo 2</span><strong id="p-h2">$0</strong></div>
+            <div class="kv__row"><span>Madre</span><strong id="p-mad">$0</strong></div>
+            <div class="kv__row kv__row--total"><span>Total</span><strong id="p-tot">$0</strong></div>
+          </div>
+          <p class="hint">Para editar: ve a Configuración.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MISIONES ============ -->
+    <section class="view hidden" data-view="misiones" aria-label="Misiones">
+      <div class="vhead">
+        <h1 class="vhead__title">MISIONES</h1>
+        <p class="vhead__sub">Convierte el caos en objetivos. El caos no se autodescarta.</p>
+      </div>
+      <button class="cta" id="btn-add-mision" type="button">+ NUEVA MISIÓN</button>
+      <div class="seg seg--scroll">
+        <button class="seg__btn is-active" data-mis-filter="activas">Activas</button>
+        <button class="seg__btn" data-mis-filter="todas">Todas</button>
+        <button class="seg__btn" data-mis-filter="completadas">Completadas</button>
+        <button class="seg__btn" data-mis-filter="emergencia">Emergencia</button>
+      </div>
+      <div class="filters">
+        <select id="mis-cat" class="select">
+          <option value="">Todas las categorías</option>
+        </select>
+      </div>
+      <div id="missions-list" class="list"></div>
+    </section>
+
+    <!-- ============ RUTINA ============ -->
+    <section class="view hidden" data-view="rutina" aria-label="Rutina diaria">
+      <div class="vhead">
+        <h1 class="vhead__title">RUTINA</h1>
+        <p class="vhead__sub" id="rutina-fecha">—</p>
+      </div>
+      <div class="panel">
+        <div class="panel__head">
+          <span class="panel__eyebrow">CHECKLIST DEL DÍA</span>
+          <button class="panel__more" id="btn-rutina-reset" type="button">REINICIAR</button>
+        </div>
+        <ul class="checklist" id="checklist"></ul>
+      </div>
+      <div class="panel">
+        <div class="panel__head"><span class="panel__eyebrow">PROGRESO</span></div>
+        <div class="bar bar--lg"><div class="bar__fill" id="rutina-bar-big"></div></div>
+        <p class="hint" id="rutina-hint">—</p>
+      </div>
+    </section>
+
+    <!-- ============ SUZUKI ============ -->
+    <section class="view hidden" data-view="suzuki" aria-label="Suzuki">
+      <div class="vhead">
+        <h1 class="vhead__title" id="suzuki-title">SUZUKI SWIFT</h1>
+        <p class="vhead__sub">Estado: <span id="suzuki-state-text">—</span></p>
+      </div>
+
+      <div class="panel panel--auto">
+        <div class="dashboard">
+          <div class="dial">
+            <span class="dial__lbl">KM</span>
+            <span class="dial__val" id="suzuki-km">—</span>
+            <span class="dial__sub">odómetro</span>
+          </div>
+          <div class="dial">
+            <span class="dial__lbl">⛽</span>
+            <span class="dial__val" id="suzuki-fuel">—</span>
+            <span class="dial__sub">último carga</span>
+          </div>
+          <div class="dial">
+            <span class="dial__lbl">RT</span>
+            <span class="dial__val" id="suzuki-rt">—</span>
+            <span class="dial__sub">rev. técnica</span>
+          </div>
+          <div class="dial">
+            <span class="dial__lbl">PC</span>
+            <span class="dial__val" id="suzuki-pc">—</span>
+            <span class="dial__sub">permiso circ.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-row">
+        <button class="cta cta--small" data-suzuki-add="combustible">+ Combustible</button>
+        <button class="cta cta--small" data-suzuki-add="kilometraje">+ KM</button>
+        <button class="cta cta--small" data-suzuki-add="mantencion">+ Mantención</button>
+        <button class="cta cta--small" data-suzuki-add="limpieza">+ Limpieza</button>
+        <button class="cta cta--small" data-suzuki-add="papeles">+ Papeles</button>
+        <button class="cta cta--small" data-suzuki-add="rev_tecnica">+ Rev. Técnica</button>
+        <button class="cta cta--small" data-suzuki-add="permiso">+ Permiso Circ.</button>
+        <button class="cta cta--small" data-suzuki-add="seguro">+ Seguro</button>
+        <button class="cta cta--small" data-suzuki-add="mejora">+ Mejora estética</button>
+        <button class="cta cta--small" data-suzuki-add="observacion">+ Observación</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><span class="panel__eyebrow">BITÁCORA</span></div>
+        <div id="suzuki-log" class="list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <span class="panel__eyebrow">WISHLIST · AUTOS AZULES</span>
+          <button class="panel__more" id="btn-add-wish" type="button">+ AGREGAR</button>
+        </div>
+        <div id="wishlist" class="list list--compact"></div>
+      </div>
+    </section>
+
+    <!-- ============ LEÓN ============ -->
+    <section class="view hidden" data-view="leon" aria-label="León">
+      <div class="vhead">
+        <h1 class="vhead__title" id="leon-title">LEÓN</h1>
+        <p class="vhead__sub">Husky siberiano. Estado: <span id="leon-state-text">—</span></p>
+      </div>
+
+      <div class="panel panel--auto">
+        <div class="dashboard dashboard--3">
+          <div class="dial">
+            <span class="dial__lbl">🍖</span>
+            <span class="dial__val" id="leon-feed">—</span>
+            <span class="dial__sub">última comida</span>
+          </div>
+          <div class="dial">
+            <span class="dial__lbl">🚶</span>
+            <span class="dial__val" id="leon-walk">—</span>
+            <span class="dial__sub">último paseo</span>
+          </div>
+          <div class="dial">
+            <span class="dial__lbl">⚕</span>
+            <span class="dial__val" id="leon-vet">—</span>
+            <span class="dial__sub">veterinario</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-row">
+        <button class="cta cta--small" data-leon-add="alimentacion">+ Alimentación</button>
+        <button class="cta cta--small" data-leon-add="paseo">+ Paseo</button>
+        <button class="cta cta--small" data-leon-add="higiene">+ Higiene</button>
+        <button class="cta cta--small" data-leon-add="veterinario">+ Veterinario</button>
+        <button class="cta cta--small" data-leon-add="compra">+ Compra</button>
+        <button class="cta cta--small" data-leon-add="observacion">+ Observación</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><span class="panel__eyebrow">REGISTROS</span></div>
+        <div id="leon-log" class="list"></div>
+      </div>
+    </section>
+
+    <!-- ============ INMUEBLE ============ -->
+    <section class="view hidden" data-view="inmueble" aria-label="Inmueble Kumon">
+      <div class="vhead">
+        <h1 class="vhead__title">KUMON / INMUEBLE</h1>
+        <p class="vhead__sub">Sectores y zonas. Kumon no debe colapsar.</p>
+      </div>
+      <div class="quick-row">
+        <button class="cta" id="btn-add-sector" type="button">+ AGREGAR SECTOR</button>
+      </div>
+      <div id="sectors-list" class="list"></div>
+    </section>
+
+    <!-- ============ CONFIG ============ -->
+    <section class="view hidden" data-view="config" aria-label="Configuración">
+      <div class="vhead">
+        <h1 class="vhead__title">CONFIGURACIÓN</h1>
+        <p class="vhead__sub">Editar parámetros del sistema.</p>
+      </div>
+
+      <form id="config-form" class="form">
+        <fieldset class="fset">
+          <legend>Ingresos</legend>
+          <label class="field"><span>Ingreso Seed</span><input type="number" name="incomeSeed" min="0" step="1000" /></label>
+          <label class="field"><span>Ingreso Pía</span><input type="number" name="incomePia" min="0" step="1000" /></label>
+          <label class="field"><span>Día de pago Seed</span><input type="number" name="payday" min="1" max="31" /></label>
+        </fieldset>
+
+        <fieldset class="fset">
+          <legend>Pensiones</legend>
+          <label class="field"><span>Hijo 1</span><input type="number" name="pensionHijo1" min="0" step="1000" /></label>
+          <label class="field"><span>Hijo 2</span><input type="number" name="pensionHijo2" min="0" step="1000" /></label>
+          <label class="field"><span>Madre</span><input type="number" name="pensionMadre" min="0" step="1000" /></label>
+        </fieldset>
+
+        <fieldset class="fset">
+          <legend>Vehículo y mascota</legend>
+          <label class="field"><span>Nombre del auto</span><input type="text" name="auto" /></label>
+          <label class="field"><span>Nombre del perro</span><input type="text" name="perro" /></label>
+        </fieldset>
+
+        <fieldset class="fset">
+          <legend>Logística Pía</legend>
+          <label class="field"><span>Trabajo</span><input type="text" name="trabajoPia" /></label>
+          <label class="field"><span>Hora levantarse</span><input type="time" name="horaLevantarse" /></label>
+          <label class="field"><span>Hora buscar Pía</span><input type="time" name="horaBuscarPia" /></label>
+        </fieldset>
+
+        <fieldset class="fset">
+          <legend>Inmueble</legend>
+          <label class="field"><span>Dirección</span><input type="text" name="direccion" /></label>
+        </fieldset>
+
+        <button type="submit" class="cta">GUARDAR CAMBIOS</button>
+      </form>
+
+      <div class="panel panel--danger">
+        <div class="panel__head"><span class="panel__eyebrow">ZONA PELIGROSA</span></div>
+        <p class="hint">Esto borra TODO. No hay vuelta atrás. Como casi todo en la vida.</p>
+        <button class="cta cta--danger" id="btn-reset" type="button">RESETEAR DATOS</button>
+      </div>
+
+      <div class="footer-tag">SEED OS · Pepa · Caos bajo control</div>
+    </section>
+
+  </main>
+
+  <!-- Bottom navigation -->
+  <nav class="tabbar" role="navigation" aria-label="Módulos">
+    <button class="tab is-active" data-tab="dashboard" type="button">
+      <svg viewBox="0 0 24 24" class="tab__ico" aria-hidden="true"><path d="M12 3 L21 12 H17 V21 H14 V14 H10 V21 H7 V12 H3 Z" fill="currentColor"/></svg>
+      <span>ESTADO</span>
+    </button>
+    <button class="tab" data-tab="misiones" type="button">
+      <svg viewBox="0 0 24 24" class="tab__ico" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+      <span>MISIONES</span>
+    </button>
+    <button class="tab" data-tab="finanzas" type="button">
+      <svg viewBox="0 0 24 24" class="tab__ico" aria-hidden="true"><path d="M5 7 H19 V17 H5 Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span>FINANZAS</span>
+    </button>
+    <button class="tab" data-tab="rutina" type="button">
+      <svg viewBox="0 0 24 24" class="tab__ico" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7 V12 L15.5 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>RUTINA</span>
+    </button>
+    <button class="tab" data-tab="garage" id="tab-garage" type="button">
+      <svg viewBox="0 0 24 24" class="tab__ico" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H15 V14 H9 V20 H3 Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span>GARAGE</span>
+    </button>
+  </nav>
+
+  <!-- Garage drawer (Suzuki/León/Inmueble/Config) -->
+  <div class="drawer hidden" id="drawer" role="dialog" aria-modal="true" aria-label="Garage">
+    <div class="drawer__sheet">
+      <div class="drawer__head">
+        <h2>GARAGE</h2>
+        <button class="x" id="drawer-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="drawer__list">
+        <button class="drawer__item" data-tab="suzuki" type="button">
+          <span class="drawer__ico">🜸</span>
+          <div><strong>Suzuki Swift</strong><em>combustible · KM · papeles</em></div>
+          <span class="drawer__chev">›</span>
+        </button>
+        <button class="drawer__item" data-tab="leon" type="button">
+          <span class="drawer__ico">𓃥</span>
+          <div><strong>León</strong><em>alimentación · paseo · vet</em></div>
+          <span class="drawer__chev">›</span>
+        </button>
+        <button class="drawer__item" data-tab="inmueble" type="button">
+          <span class="drawer__ico">⌂</span>
+          <div><strong>Kumon / Inmueble</strong><em>sectores · zonas</em></div>
+          <span class="drawer__chev">›</span>
+        </button>
+        <button class="drawer__item" data-tab="config" type="button">
+          <span class="drawer__ico">⚙</span>
+          <div><strong>Configuración</strong><em>ingresos · pensiones · datos</em></div>
+          <span class="drawer__chev">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal generic -->
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true">
+    <div class="modal__back" data-modal-close></div>
+    <div class="modal__sheet">
+      <div class="modal__head">
+        <h2 id="modal-title">—</h2>
+        <button class="x" data-modal-close aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast"><span id="toast-text">—</span></div>
+
+  <!-- 20-min timer overlay -->
+  <div class="timer hidden" id="timer">
+    <div class="timer__inner">
+      <span class="timer__lbl">MISIÓN DE 20 MIN</span>
+      <span class="timer__count" id="timer-count">20:00</span>
+      <p class="timer__quote">Veinte minutos. Sin épica. Sin excusas.</p>
+      <div class="timer__actions">
+        <button class="cta cta--small" id="timer-stop" type="button">DETENER</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
